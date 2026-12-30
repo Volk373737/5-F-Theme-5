@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5/F Theme 5 - Kelime Oyunları</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --ink: #162033; --muted: #5a6882;
+      --accent: #2563eb; --accent-soft: #dbeafe; --ok: #16a34a; --ok-soft: #dcfce7;
+      --bad: #dc2626; --bad-soft: #fee2e2; --border: #dce4f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); padding: 16px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+    header h1 { margin: 0 0 4px; font-size: 1.25rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .tabs { grid-template-columns: repeat(4, 1fr); } }
+    .tab { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 11px 10px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .panel.active { display: block; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 9px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .score { font-weight: 700; color: var(--accent); }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .col-title { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .chip, .drop { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; background: #fff; font-weight: 600; touch-action: none; }
+    .chip { cursor: grab; user-select: none; }
+    .chip.selected, .drop.selected { outline: 3px solid var(--accent); background: var(--accent-soft); }
+    .drop { min-height: 54px; display: flex; flex-direction: column; justify-content: center; }
+    .drop small { color: var(--muted); font-weight: 500; }
+    .matched { background: var(--ok-soft) !important; border-color: var(--ok) !important; color: #14532d; }
+    .wrong { background: var(--bad-soft) !important; border-color: var(--bad) !important; }
+    .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .mem-grid { grid-template-columns: repeat(4, 1fr); } }
+    .mem-card { min-height: 86px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--accent-soft); font-weight: 700; font-size: 0.92rem; padding: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .mem-card.open { background: #fff; }
+    .mem-card.done { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
+    .choices { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    @media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
+    .choice { border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+    .choice.ok { background: var(--ok-soft); border-color: var(--ok); }
+    .choice.bad { background: var(--bad-soft); border-color: var(--bad); }
+    .feedback { margin-top: 12px; font-weight: 600; min-height: 22px; }
+    .sentence-box { font-size: 1.08rem; line-height: 1.6; background: var(--bg); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>5/F — Theme 5: Life in the Neighbourhood and City</h1>
+      <p>Sürükle-bırak veya dokunarak oyna • Sesli okuma destek
